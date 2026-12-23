@@ -5,15 +5,9 @@
 #         self.next = next
 class Solution:
     def middleNode(self, head: ListNode | None) -> ListNode | None:
-        # count the nodes 
-        count = 0 
-        temp = head 
-        while temp != None :
-            temp = temp.next 
-            count += 1 
-        half = count // 2 
-        # starting from the first node again 
-        temp = head 
-        for i in range(half) :
-            temp = temp.next 
-        return temp 
+        # fast and slow pointer (tortoise and hare algorithm)
+        slow = fast = head 
+        while fast != None and fast.next != None :
+            slow = slow.next # slow moves only 1 step at a time 
+            fast = fast.next.next # fast moves 2 steps at a time 
+        return slow 
